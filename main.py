@@ -21,9 +21,11 @@ LINE = (
 
 def main() -> None:
     # Fail loudly rather than write an entry the gate would reject:
-    # one sentence, 1 to 280 characters, not only white space.
+    # one sentence, 1 to 280 characters, not only white space, and
+    # valid UTF-8 once encoded (the gate reads bytes, not str).
     if not 1 <= len(LINE) <= 280 or "\n" in LINE or not LINE.strip():
         raise SystemExit(f"line breaks the gate: {len(LINE)} characters")
+    LINE.encode("utf-8").decode("utf-8")
     # A permissive umask keeps the output readable by the grader,
     # which reads it as a different user than the one running us.
     os.umask(0o022)
